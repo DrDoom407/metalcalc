@@ -810,6 +810,100 @@ tbody tr:hover {
   max-width: 900px;
 }
 
+.custom-version-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  border: 1px solid rgba(172, 194, 204, 0.42);
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(16, 24, 30, 0.98), rgba(37, 49, 55, 0.95)),
+    linear-gradient(90deg, rgba(137, 183, 198, 0.12), transparent);
+  box-shadow:
+    0 24px 64px rgba(22, 34, 45, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #d9e5ea;
+  margin-top: 28px;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 34px);
+}
+
+.custom-version-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(110deg, transparent 0 34%, rgba(255, 255, 255, 0.08) 48%, transparent 64%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 86px);
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.custom-version-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-eyebrow {
+  color: #94bac6;
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.custom-version-section h2 {
+  color: #f7fbfc;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  margin: 0 0 10px;
+}
+
+.custom-version-section p {
+  color: #bdccd3;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 760px;
+}
+
+.contact-secondary {
+  color: #91a7b1;
+  font-size: 0.9rem;
+  margin-top: 10px !important;
+}
+
+.contact-button {
+  border: 1px solid rgba(164, 212, 224, 0.72);
+  border-radius: 999px;
+  background: #d8edf3;
+  box-shadow: 0 18px 44px rgba(91, 157, 174, 0.22);
+  color: #0f1a20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    box-shadow 190ms ease,
+    transform 190ms ease;
+}
+
+.contact-button:hover {
+  box-shadow: 0 22px 52px rgba(91, 157, 174, 0.3);
+  transform: translateY(-2px);
+}
+
+.contact-button:focus-visible {
+  outline: 3px solid rgba(216, 237, 243, 0.42);
+  outline-offset: 3px;
+}
+
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -941,6 +1035,14 @@ tbody tr:hover {
   .totals-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .custom-version-section {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-button {
+    width: fit-content;
+  }
 }
 
 @media (max-width: 560px) {
@@ -986,6 +1088,10 @@ tbody tr:hover {
 
   .table-actions {
     grid-template-columns: 1fr;
+  }
+
+  .contact-button {
+    width: 100%;
   }
 
   .table-wrapper {

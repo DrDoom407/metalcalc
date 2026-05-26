@@ -1173,6 +1173,26 @@ function App() {
         standards and supplier specifications.
       </p>
 
+      <section className="custom-version-section" aria-labelledby="custom-version-title" data-reveal>
+        <div>
+          <span className="contact-eyebrow">Commercial customization</span>
+          <h2 id="custom-version-title">Need a custom version?</h2>
+          <p>
+            MetalCalc can be adapted to your company format: logo, materials, density values, quotation fields and
+            Excel layout.
+          </p>
+          <p className="contact-secondary">
+            Useful for workshops, metal distributors, sheet cutting services and industrial quotation workflows.
+          </p>
+        </div>
+        <a
+          className="contact-button"
+          href="mailto:victor.pelaez.06@gmail.com?subject=Custom%20MetalCalc%20version%20request"
+        >
+          Request custom version
+        </a>
+      </section>
+
       <footer className="site-footer">
         <span>Built with React, TypeScript and ExcelJS.</span>
         <span>MetalCalc v4.3</span>
