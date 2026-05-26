@@ -684,6 +684,32 @@ function App() {
     return () => window.clearTimeout(timeoutId);
   }, [exportMessage]);
 
+  useEffect(() => {
+    const revealElements = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      revealElements.forEach((element) => element.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 },
+    );
+
+    revealElements.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, []);
+
   function updateField(field: keyof FormValues, value: string) {
     setFormValues((currentValues) => ({
       ...currentValues,
@@ -798,46 +824,63 @@ function App() {
   return (
     <main className="app-shell">
       <section className="hero">
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="hero-line" aria-hidden="true" />
         <div className="hero-content">
           <div className="badge-row">
             <span className="hero-badge">Free web calculator</span>
             <span className="hero-badge secondary-badge">Excel export included</span>
           </div>
-          <p className="eyebrow">Industrial sheet calculator</p>
-          <h1>MetalCalc</h1>
+          <p className="eyebrow hero-eyebrow">Industrial sheet calculator</p>
+          <h1 className="hero-title">MetalCalc</h1>
           <p className="hero-subtitle">Industrial sheet weight and quotation calculator</p>
           <p className="hero-description">
-            Calculate sheet weight, material cost and quotation totals in seconds. Add multiple material lines and
-            export professional CSV or Excel files.
+            Build material quotations, calculate theoretical sheet weight and export professional Excel files in
+            seconds.
           </p>
+          <div className="hero-actions">
+            <a className="hero-action primary-action" href="#calculator">
+              Start calculating
+            </a>
+            <a className="hero-action secondary-action" href="#features">
+              View features
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="feature-grid" aria-label="MetalCalc feature highlights">
-        <article className="feature-card">
+      <section id="features" className="feature-grid" aria-label="MetalCalc feature highlights">
+        <article className="feature-card" data-reveal>
           <span>01</span>
           <h2>Accurate sheet weight calculation</h2>
           <p>Use material density, dimensions and quantity to calculate theoretical sheet weight.</p>
         </article>
-        <article className="feature-card">
+        <article className="feature-card" data-reveal>
           <span>02</span>
           <h2>Multi-line quotation builder</h2>
           <p>Add several material lines and keep running totals for weight, pieces and price.</p>
         </article>
-        <article className="feature-card">
+        <article className="feature-card" data-reveal>
           <span>03</span>
           <h2>Styled Excel export</h2>
           <p>Generate a formatted quotation workbook with optional quotation details.</p>
         </article>
-        <article className="feature-card">
+        <article className="feature-card" data-reveal>
           <span>04</span>
           <h2>CSV export for Excel</h2>
           <p>Download semicolon-separated CSV files that work well with European Excel setups.</p>
         </article>
       </section>
 
-      <section className="calculator-layout" aria-label="Metal sheet calculator">
-        <form className="input-panel">
+      <section id="calculator" className="calculator-section" data-reveal>
+        <div className="calculator-intro">
+          <span>Quotation workspace</span>
+          <h2>Build your quotation</h2>
+          <p>Enter material dimensions, add lines and export a professional quotation file.</p>
+        </div>
+
+        <div className="calculator-layout" aria-label="Metal sheet calculator">
+          <form className="input-panel">
           <section className="quotation-details-section" aria-label="Quotation details">
             <div className="section-heading compact-heading">
               <h2>Quotation details</h2>
@@ -985,9 +1028,9 @@ function App() {
               />
             </label>
           </div>
-        </form>
+          </form>
 
-        <aside className="results-panel">
+          <aside className="results-panel">
           <div className="section-heading">
             <h2>Results</h2>
             <p>Values update automatically when inputs change.</p>
@@ -1039,10 +1082,11 @@ function App() {
 
           {lineMessage && <p className={lineMessage === 'Line added.' ? 'success-message' : 'warning-message'}>{lineMessage}</p>}
           {copyMessage && <p className="copy-message">{copyMessage}</p>}
-        </aside>
+          </aside>
+        </div>
       </section>
 
-      <section className="quotation-panel" aria-labelledby="quotation-lines-title">
+      <section className="quotation-panel" aria-labelledby="quotation-lines-title" data-reveal>
         <div className="quotation-header">
           <div className="section-heading">
             <h2 id="quotation-lines-title">Quotation lines</h2>
@@ -1131,7 +1175,7 @@ function App() {
 
       <footer className="site-footer">
         <span>Built with React, TypeScript and ExcelJS.</span>
-        <span>MetalCalc v4.2</span>
+        <span>MetalCalc v4.3</span>
         <span>Created by Victor Pelaez</span>
         <a href="https://github.com/DrDoom407/metalcalc" target="_blank" rel="noreferrer">
           GitHub
