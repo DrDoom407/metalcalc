@@ -32,7 +32,7 @@ Current version: v4.3.
 
 ## Design Notes
 
-MetalCalc v4.3 introduces a premium landing redesign with cinematic hero, scroll reveal effects and improved visual presentation.
+MetalCalc v4.3 introduces a premium landing redesign with cinematic hero, scroll reveal effects and improved visual presentation. It also refines the hero typography with a sharper industrial display style.
 
 ## Run Locally
 
