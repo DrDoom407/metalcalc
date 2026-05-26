@@ -907,13 +907,21 @@ tbody tr:hover {
 .site-footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 18px;
-  justify-content: space-between;
+  gap: 14px 22px;
+  justify-content: center;
   border-top: 1px solid rgba(23, 32, 42, 0.18);
   color: #637180;
   font-size: 0.88rem;
-  margin-top: 34px;
-  padding-top: 20px;
+  margin-top: 42px;
+  padding-top: 26px;
+  text-align: center;
+}
+
+.site-footer span,
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 .site-footer a {
@@ -1092,6 +1100,14 @@ tbody tr:hover {
 
   .contact-button {
     width: 100%;
+  }
+
+  .site-footer {
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 36px;
+    padding-top: 24px;
   }
 
   .table-wrapper {

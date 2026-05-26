@@ -1175,7 +1175,7 @@ function App() {
 
       <section className="custom-version-section" aria-labelledby="custom-version-title" data-reveal>
         <div>
-          <span className="contact-eyebrow">Commercial customization</span>
+          <span className="contact-eyebrow">Tailored industrial version</span>
           <h2 id="custom-version-title">Need a custom version?</h2>
           <p>
             MetalCalc can be adapted to your company format: logo, materials, density values, quotation fields and
