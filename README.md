@@ -49,6 +49,14 @@ Build for production:
 npm run build
 ```
 
+## Deploying to Vercel
+
+Import the GitHub repository into Vercel and use these settings:
+
+- Framework preset: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
+
 ## Notes
 
 The calculator uses theoretical density values. Final weights may vary depending on tolerances, material standards, and supplier specifications.
