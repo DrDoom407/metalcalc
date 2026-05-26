@@ -798,9 +798,42 @@ function App() {
   return (
     <main className="app-shell">
       <section className="hero">
-        <p className="eyebrow">Industrial sheet calculator</p>
-        <h1>MetalCalc</h1>
-        <p>Calculate metal sheet weight and cost in seconds.</p>
+        <div className="hero-content">
+          <div className="badge-row">
+            <span className="hero-badge">Free web calculator</span>
+            <span className="hero-badge secondary-badge">Excel export included</span>
+          </div>
+          <p className="eyebrow">Industrial sheet calculator</p>
+          <h1>MetalCalc</h1>
+          <p className="hero-subtitle">Industrial sheet weight and quotation calculator</p>
+          <p className="hero-description">
+            Calculate sheet weight, material cost and quotation totals in seconds. Add multiple material lines and
+            export professional CSV or Excel files.
+          </p>
+        </div>
+      </section>
+
+      <section className="feature-grid" aria-label="MetalCalc feature highlights">
+        <article className="feature-card">
+          <span>01</span>
+          <h2>Accurate sheet weight calculation</h2>
+          <p>Use material density, dimensions and quantity to calculate theoretical sheet weight.</p>
+        </article>
+        <article className="feature-card">
+          <span>02</span>
+          <h2>Multi-line quotation builder</h2>
+          <p>Add several material lines and keep running totals for weight, pieces and price.</p>
+        </article>
+        <article className="feature-card">
+          <span>03</span>
+          <h2>Styled Excel export</h2>
+          <p>Generate a formatted quotation workbook with optional quotation details.</p>
+        </article>
+        <article className="feature-card">
+          <span>04</span>
+          <h2>CSV export for Excel</h2>
+          <p>Download semicolon-separated CSV files that work well with European Excel setups.</p>
+        </article>
       </section>
 
       <section className="calculator-layout" aria-label="Metal sheet calculator">
@@ -1084,7 +1117,7 @@ function App() {
             </div>
           </>
         ) : (
-          <p className="empty-state">No quotation lines added yet.</p>
+          <p className="empty-state">No quotation lines yet. Add your first material line to build a quotation.</p>
         )}
 
         {allLinesCopyMessage && <p className="copy-message">{allLinesCopyMessage}</p>}
@@ -1095,6 +1128,15 @@ function App() {
         This calculator uses theoretical density values. Final weights may vary depending on tolerances, material
         standards and supplier specifications.
       </p>
+
+      <footer className="site-footer">
+        <span>Built with React, TypeScript and ExcelJS.</span>
+        <span>MetalCalc v4.2</span>
+        <span>Created by Victor Pelaez</span>
+        <a href="https://github.com/DrDoom407/metalcalc" target="_blank" rel="noreferrer">
+          GitHub
+        </a>
+      </footer>
     </main>
   );
 }

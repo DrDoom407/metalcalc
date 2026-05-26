@@ -2,7 +2,7 @@
 
 MetalCalc is a clean one-page web app for calculating metal sheet weight and cost. It helps users create a simple quotation by entering sheet dimensions, material density, quantity, and price per kg.
 
-Current version: v4.1 stable.
+Current version: v4.2.
 
 ## Project Status
 
@@ -28,6 +28,11 @@ Current version: v4.1 stable.
 - Copy summary
 - CSV export
 - Styled Excel export with quotation details
+- Polished hero section and portfolio-ready presentation
+
+## Design Notes
+
+MetalCalc v4.2 adds a more polished public presentation with a stronger hero section, compact feature highlights, refined card styling, subtle transitions, and improved visual hierarchy while keeping the calculator workflow stable.
 
 ## Run Locally
 
